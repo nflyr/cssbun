@@ -44,3 +44,4 @@ const server = Bun.serve({
 });
 
 console.log(`Server running at ${server.url}`);
+console.log(`For demos go to ${server.url}demo/`);

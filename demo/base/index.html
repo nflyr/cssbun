@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="stylesheet" href="/src/base/base.css" />
+      <link rel="stylesheet" href="/src/layout/grid-cluster.css" />
+      <title>Base layer</title>
+      <style>
+         .sample-group {
+            border: var(--bw-m) solid var(--color-600);
+            border-radius: var(--br-m);
+            padding: var(--px-m);
+            & > div > div {
+               border-top: var(--bw-s) solid var(--color-600);
+            }
+         }
+
+         .bg-grad-vert-dark-light {
+            background-image: linear-gradient(to bottom, var(--pallete-950), var(--pallete-050));
+         }
+      </style>
+   </head>
+   <body id="theme" data-theme="light" class="block-gap-m p-m">
+      <aside class="nav"><a href="/demo/index.html">back</a></aside>
+      <h1>Base layouts</h1>
+      <section>
+         <div class="grid-cluster">
+            <div class="sample-group">
+               <h2 class="p-m">Background colors</h2>
+               <div id="color-map-bg"></div>
+            </div>
+            <div class="sample-group bg-500">
+               <h2 class="p-m">Text colors</h2>
+               <div class="grid-cluster">
+                  <div id="color-map-tx"></div>
+                  <div>
+                     <div>a</div>
+                     <div>b</div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+      <script type="module" src="index.js"></script>
+   </body>
+</html>

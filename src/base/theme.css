@@ -49,11 +49,27 @@ Defines custom properties to be used as base references.
    --my-m: var(--mx-m);
    --my-l: var(--mx-l);
 
+   /* padding */
+
+   --px-s: 0.3rem;
+   --px-m: 0.8rem;
+   --px-l: 1.6rem;
+
+   --py-s: var(--px-s);
+   --py-m: var(--px-m);
+   --py-l: var(--px-l);
+
    /* border width */
 
    --bw-s: 0.025rem; /* = 0.4px */
    --bw-m: 0.05rem; /* = 0.8px */
    --bw-l: 0.075rem; /* = 1.2px */
+
+   /* border radius */
+
+   --br-s: 0.125rem; /* = 2px */
+   --br-m: 0.25rem; /* = 4px */
+   --br-l: 0.5rem; /* = 8px */
 
    /* outline width */
 
@@ -66,16 +82,6 @@ Defines custom properties to be used as base references.
    --oo-s: 1px;
    --oo-m: 4px;
    --oo-l: 8px;
-
-   /* padding */
-
-   --px-s: 0.3rem;
-   --px-m: 0.8rem;
-   --px-l: 1.6rem;
-
-   --py-s: var(--px-s);
-   --py-m: var(--px-m);
-   --py-l: var(--px-l);
 
    /* flex and grid gap */
 

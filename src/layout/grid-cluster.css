@@ -14,7 +14,7 @@ Variables:
 
 */
 
-@import url(basic.css);
+@import url(layout-base.css);
 
 .grid-cluster {
    display: grid;

@@ -1,28 +1,31 @@
-@import url(/src/base/base.css);
+@import url(/src/utility/utility.css);
+
+/* DEV-ONLY */
+@import url(dev-tools.css);
 
 :root {
+   --max-canvas-width: 80ch;
 }
 
+body {
+   padding-block: var(--py-m);
+   padding-inline: var(--px-m);
+   color: var(--color-800);
+}
+
+/* The app class defines the max content width  */
 .app {
-   text-align: center;
-   padding: var(--px-l);
+   max-width: var(--max-canvas-width, 120ch);
+   margin: auto;
 
    h1 {
+      font-size: var(--fs-xl);
+   }
+   h2 {
       font-size: var(--fs-l);
    }
-
-   .layouts {
-      margin: auto;
-      border: 1px solid lightseagreen;
-      border-radius: 6px;
-
-      header {
-         margin-block: var(--py-m);
-         font-size: var(--fs-l);
-      }
-
-      li {
-         line-height: var(--lh-m);
-      }
+   a {
+      text-decoration: none;
+      color: oklch(52.077% 0.12729 245.561);
    }
 }

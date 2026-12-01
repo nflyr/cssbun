@@ -22,6 +22,7 @@ Most of the actual values are indexed into `theme.css` custom properties.
 | `mx-[size]`           | Margin inline width, one of `s;m;l`                           | `--mx-[size]`   |
 | `my-[size]`           | Margin block width, one of `s;m;l`                            | `--my-[size]`   |
 | `bw-[size]`           | Border width, one of `s;m;l`                                  | `--bw-[size]`   |
+| `br-[size]`           | Border radius, one of `s;m;l`                                 | `--br-[size]`   |
 | `bc-[050-900]`        | Border color sequence                                         | `--color-XXX`   |
 | `bc-transparent`      | Transparent border                                            |                 |
 | `ow-[size]`           | Outline width, one of `s;m;l`                                 | `--ow-[size]`   |
@@ -202,15 +203,6 @@ Most of the actual values are indexed into `theme.css` custom properties.
    line-height: var(--lh-xs);
 }
 
-/* text decoration */
-
-.text-underline {
-   text-decoration: underline;
-}
-.text-strike {
-   text-decoration: line-through;
-}
-
 /* margin */
 
 .m-s {
@@ -253,6 +245,21 @@ Most of the actual values are indexed into `theme.css` custom properties.
 }
 .bw-l {
    border-width: var(--bw-l);
+}
+
+/* border radius */
+
+.br-s {
+   border-style: solid;
+   border-width: var(--br-s);
+}
+.br-m {
+   border-style: solid;
+   border-width: var(--br-m);
+}
+.br-l {
+   border-style: solid;
+   border-width: var(--br-l);
 }
 
 /* border color */

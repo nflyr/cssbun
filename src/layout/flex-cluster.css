@@ -1,19 +1,9 @@
-/* * flex-cluster.css
-
-Flexible cluster of elements using flex
-
-## Styles
- 
-**.flex-cluster**
-
-...
-
-Variables:
-- `--flex-cluster--gap`: Gap between cluster children
-
+/** flex-cluster.css
+Layer: layout
+Offer: Flexible cluster of elements using flex
 */
 
-@import url(basic.css);
+@import url(layout-base.css);
 
 .flex-cluster {
    display: flex;

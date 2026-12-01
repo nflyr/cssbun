@@ -1,5 +1,7 @@
 /* main and sidebar */
 
+@import url(layout-base.css);
+
 .main-and-sidebar {
    --gap: 1rem;
    --main-width: 400px;

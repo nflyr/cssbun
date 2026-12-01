@@ -1,0 +1,57 @@
+/** utility.css
+Common library Utility styles
+*/
+
+@import url(../base/base.css);
+
+/* Local customs properties */
+:root {
+   --block-gap-s: 0.3rem;
+   --block-gap-m: 0.8rem;
+   --block-gap-l: 1.6rem;
+}
+
+/* easy way to center the contents of a block horizontally */
+
+.block-center {
+   margin: auto;
+}
+
+/* text alignment */
+
+.text-start {
+   text-align: start;
+}
+.text-end {
+   text-align: end;
+}
+.text-center {
+   text-align: center;
+}
+.text-justify {
+   text-align: justify;
+}
+
+/* uniform gap between direct children */
+
+.block-gap-s > * + * {
+   margin-block-start: var(--block-gap-s, 1rem);
+}
+
+.block-gap,
+.block-gap-m > * + * {
+   margin-block-start: var(--block-gap-m, 2rem);
+}
+
+.block-gap-l > * + * {
+   margin-block-start: var(--block-gap-l, 3rem);
+}
+
+/* text decoration */
+
+.text-underline {
+   text-decoration: underline;
+}
+.text-strike {
+   text-decoration: line-through;
+}

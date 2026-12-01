@@ -1,0 +1,5 @@
+/* outline block elements */
+
+body.x-outlined * :is(div, header, main, footer, aside, article, section, nav, ul, ol, table, figure, form, pre) {
+   outline: 1px dotted plum;
+}

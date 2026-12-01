@@ -14,7 +14,7 @@ Reel of items...
 
 */
 
-@import url(basic.css);
+@import url(layout-base.css);
 
 .grid-reel {
    display: grid;
