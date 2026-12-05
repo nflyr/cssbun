@@ -1,9 +1,33 @@
+///
+/// Updated: 20261205-2110
+/// Agent/Model: Copilot SDK / configured model
+/// Serve the cssbun demos and browser bundle for the TypeScript tree component.
+///
+
+const treeBuild = await Bun.build({
+   entrypoints: ["./src/component/tree/index.ts"],
+   target: "browser",
+   format: "esm",
+});
+
+if (!treeBuild.success || !treeBuild.outputs[0]) {
+   throw new AggregateError(treeBuild.logs, "Unable to build the tree component");
+}
+
+const treeBrowserModule = await treeBuild.outputs[0].text();
+
 const server = Bun.serve({
    port: 8020,
    routes: {
-      /// Demo pages
+      // For now, all goes to demos
+      "/": Response.redirect("/demo/index.html"),
 
       "/demo/*": { dir: "./demo" },
+
+      "/src/component/tree/tree.js": () =>
+         new Response(treeBrowserModule, {
+            headers: { "Content-Type": "text/javascript; charset=utf-8" },
+         }),
 
       "/src/*": { dir: "./src" },
 

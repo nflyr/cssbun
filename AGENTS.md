@@ -1,19 +1,51 @@
-## Skill invocation policy
+## Language settings
 
-- **User-Invoked Skills**: If the file `SKILL.md` says `disable-model-invocation: true` or the file `agents/openai.yaml` says `policy.allow_implicit_invocation: false` then human MUST explicitly invoke it, and the model CANNOT invoke it on its own.
+- All Devin configuration, skills, and general assistant setup should be in English.
+- Users may prompt agents in English or Portuguese.
+- All technical documentation produced by agents should be in English.
+- All business-related documentation produced by agents should be in Portuguese (pt-PT).
 
-- **Model-invoked**: If the conditions above are not met, then the model can invoke the skill on its own, and the human can also invoke it.
+## Agent delegation contract
 
-## Agent skills
+- Keep architecture decisions, ambiguous requirements, security-sensitive work, destructive actions, and final acceptance with the main agent.
+- Use lower-grade agents for bounded read-only research, code tracing, and documentation lookup.
+- Do not use nested subagents or broad fan-out by default.
+- Every delegated task must state the objective, constraints, acceptance criteria, and expected report format.
 
-### Issue tracker
+## Safety
 
-<placeholder>
+- Do not modify secrets, credentials, Git configuration metadata, dependency files, or lock files.
+- Do not commit, push, reset, clean, delete, or otherwise perform destructive operations unless the user explicitly approves the specific action.
 
-### Triage labels
+## General coding rules
 
-Use the default labels `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, and `wontfix`. See `docs/agents/triage-labels.md`.
+- When agents create or change code, they must always include a few comment lines at the top of the file, describing the general objective of the code and indicating the timestamp of the latest update, the agent, and the model being used. The comment prefix should be a triple marker appropriate to the language in question (`///`, `###`, `:::`, etc.). Example of a JavaScript header comment:
 
-### Domain docs
+   ```javascript
+   ///
+   /// Updated: {yyyymmdd-hhmm}
+   /// Agent/Model: {Agent} / {Model}
+   /// {description of the general objective of the code and important remarks for agents to consider in future work}
+   ///
+   ```
 
-<placeholder>
+- If agents create tests for code that lives in `{asset-folder}/`, the tests must always be located in `{asset-folder}/tests/`.
+
+## Folder structure
+
+- General documentation lives in `docs/`.
+- Specification docs live in `docs/spec/`.
+- Project specific architectural decisions live in `docs/adr/`.
+- Scripts and tools live in `scripts/`.
+- Product:
+   - `src/` : Code and documentation.
+   - `demo/` : Demonstration pages that doubledown as user test cases.
+   - `dist/` : Distribution library.
+
+## Project goals
+
+Read `README.md`
+
+## About tools
+
+(no specific scripts or tools)

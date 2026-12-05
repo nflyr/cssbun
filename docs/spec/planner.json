@@ -1,0 +1,13 @@
+{
+   "unplanned": [],
+   "scheduled": [],
+   "implementing": [],
+   "completed": [
+      {
+         "feature": "001-001",
+         "title": "VS Code-style tree navigator",
+         "timestamp": "2026-12-05T21:19:52Z",
+         "status": "implemented"
+      }
+   ]
+}

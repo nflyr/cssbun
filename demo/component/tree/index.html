@@ -1,0 +1,44 @@
+<!--
+///
+/// Updated: 20261205-2110
+/// Agent/Model: Copilot SDK / configured model
+/// Demonstrate all approved tree component item and interaction variants.
+///
+-->
+<!doctype html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="stylesheet" href="/src/component/tree/tree.css" />
+      <link rel="stylesheet" href="/demo/index.css" />
+      <title>Tree component</title>
+      <style>
+         body {
+            padding: var(--px-l);
+         }
+
+         .demo-tree {
+            background-color: var(--color-100);
+            border: var(--bw-m) solid var(--color-300);
+            max-width: 42ch;
+            padding: var(--py-m);
+         }
+
+         output {
+            display: block;
+            margin-block-start: var(--my-m);
+         }
+      </style>
+   </head>
+   <body id="theme" data-theme="light" class="block-gap-m">
+      <aside><a href="/demo/index.html">back</a></aside>
+      <main class="block-gap-m">
+         <h1>Tree navigator</h1>
+         <p>Use the pointer or Arrow keys to move and expand the navigator.</p>
+         <div id="tree-demo" class="demo-tree"></div>
+         <output id="action-output" aria-live="polite"></output>
+      </main>
+      <script type="module" src="./index.js"></script>
+   </body>
+</html>

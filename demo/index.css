@@ -1,31 +1,146 @@
 @import url(/src/utility/utility.css);
 
-/* DEV-ONLY */
+/* development tools */
+
 @import url(dev-tools.css);
 
 :root {
-   --max-canvas-width: 80ch;
+   /* --pix-per-ch: 9.015625; */
+   --max-page-width: 134ch;
+   --mobile-break-width: 36ch;
+   --mobile-vieww-width: 32ch;
+
+   /* 
+   =====================================
+   experiment with specific named colors
+   =====================================
+   */
+
+   /* theme colors */
+
+   --color-theme--1: oklch(0.6958 0.1349 233.6984);
+   --color-theme--2: oklch(0.5445 0.1435 248.95);
+
+   /* backgrounds, borders and shadowns */
+
+   --color-surface: var(--color-100);
+   --color-panel: var(--color-200);
+   --color-panel--border: var(--color-300);
+
+   /* texts and markers */
+
+   --color-text--dimm: var(--color-600);
+   --color-text: var(--color-800);
+   --color-text--high: var(--color-950);
+
+   /* 
+   ===================================
+   experiment with specific dimentions
+   ===================================
+   */
+
+   --surface--pad: var(--px-s);
+   --panel--pad: var(--px-m);
+   --panel--gap: var(--px-m);
 }
 
+/* exposed configuration */
+
 body {
+   background-color: var(--color-surface);
+   color: var(--color-text);
+}
+
+/* ensure styles of index are isolated from samples */
+
+body[data-cssc="demo-home"] {
    padding-block: var(--py-m);
    padding-inline: var(--px-m);
    color: var(--color-800);
-}
 
-/* The app class defines the max content width  */
-.app {
-   max-width: var(--max-canvas-width, 120ch);
-   margin: auto;
+   & .app {
+      max-width: var(--max-page-width, 120ch);
+      margin: auto;
+   }
 
-   h1 {
+   & h1 {
       font-size: var(--fs-xl);
    }
-   h2 {
+
+   & h2 {
       font-size: var(--fs-l);
    }
-   a {
+
+   & a {
       text-decoration: none;
       color: oklch(52.077% 0.12729 245.561);
    }
+
+   /* & .tree-and-editor > * {
+      outline: 1px dotted plum;
+   } */
+
+   /* menu tree and editor */
+
+   & .tree-and-editor {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: start;
+      gap: var(--surface--gap, 0.5rem);
+   }
+
+   & .tree-and-editor > :first-child {
+      flex-basis: 20ch;
+      flex-grow: 1;
+      max-width: 32ch;
+   }
+
+   & .tree-and-editor > :last-child {
+      flex-basis: 40ch;
+      flex-grow: 2;
+   }
+
+   & .panel {
+      padding-inline: var(--panel--pad);
+      overflow-x: scroll;
+   }
+
+   & .raised {
+      background-color: var(--color-panel);
+      border: var(--bw-m) solid var(--color-panel--border);
+      border-radius: var(--br-m);
+      padding-block: var(--panel--pad);
+      overflow-x: scroll;
+   }
+}
+
+/*
+========================
+DEFINE A CUSTOM SCROLLER
+========================
+*/
+
+/* CUSTOM SCROLLBAR */
+
+.nice-scroll::-webkit-scrollbar {
+   height: 0.8rem;
+}
+
+.nice-scroll::-webkit-scrollbar-track {
+   background-color: oklch(from var(--color-panel--border) l c h / 0.1);
+   margin-inline: calc(var(--bw-m) / 1.5);
+}
+
+.nice-scroll::-webkit-scrollbar-track:hover {
+   background-color: oklch(from var(--color-panel--border) l c h / 0.2);
+}
+
+.nice-scroll::-webkit-scrollbar-thumb {
+   border: 0.8px solid var(--color-pnael--border);
+   border-radius: 1px;
+}
+
+.nice-scroll::-webkit-scrollbar-thumb:hover {
+   /* background-color: oklch(from var(--color-panel--border) l c h / 0.5); */
+   background-color: var(--color-panel--border);
 }

@@ -9,10 +9,11 @@
       "start": "bun run index.ts"
    },
    "devDependencies": {
-      "@types/bun": "latest"
+      "@types/bun": "latest",
+      "playwright": "^1.65.2"
    },
    "peerDependencies": {
-      "typescript": "^7"
+      "typescript": "^7.0.2"
    },
    "dependencies": {
       "@f12io/coco": "^3.0.0"

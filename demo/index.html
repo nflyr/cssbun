@@ -1,3 +1,10 @@
+<!--
+///
+/// Updated: 20261205-2110
+/// Agent/Model: Copilot SDK / configured model
+/// Link the home demo menu to the tree component demonstration.
+///
+-->
 <!doctype html>
 <html lang="en">
    <head>
@@ -6,21 +13,33 @@
       <link rel="stylesheet" href="index.css" />
       <title>cssbun demo</title>
    </head>
-   <body id="theme" data-theme="light" class="x-outlined">
-      <main class="app xblock-gap text-center">
-         <h1>cssbun(dler) demo</h1>
-         <section class="xblock-gap">
-            <h2>Layouts</h2>
-            <ul class="block-gap">
-               <li><a href="layout/1-basic.html">Basic</a></li>
-               <li><a href="layout/2-flex-cluster.html">Flex cluster</a></li>
-               <li><a href="layout/3-grid-cluster.html">Grid cluster</a></li>
-               <li><a href="layout/4-grid-reel.html">Grid reel</a></li>
-               <li><hr /></li>
-               <li><a href="layout/5-promo-list.html">Promo List</a></li>
-               <li><a href="layout/21-main-and-sidebar.html">Main and sidebar (complex)</a></li>
-            </ul>
+   <body id="theme" data-theme="light" data-cssc="demo-home" class="x-Xoutlined">
+      <main class="app">
+         <h1 class="text-center"><strong>cssbun</strong>(dler) demo</h1>
+         <section class="tree-and-editor">
+            <!-- MENU -->
+            <nav class="panel nice-scroll">
+               <h2>Menu (nav)</h2>
+               <ul>
+                  <li><a href="component/tree/index.html">Tree component</a></li>
+               </ul>
+            </nav>
+            <!-- EDITOR -->
+            <div class="panel raised nice-scroll">
+               <h2>Layouts</h2>
+               <ul>
+                  <li><a href="layout/1-basic.html">Basic</a></li>
+                  <li><a href="layout/2-flex-cluster.html">Flex cluster</a></li>
+                  <li><a href="layout/3-grid-cluster.html">Grid cluster</a></li>
+                  <li><a href="layout/4-grid-reel.html">Grid reel</a></li>
+                  <li><hr /></li>
+                  <li><a href="layout/5-promo-list.html">Promo List</a></li>
+                  <li><a href="layout/21-main-and-sidebar.html">Main and sidebar (complex)</a></li>
+               </ul>
+            </div>
          </section>
       </main>
+      <div class="maxw">0000000000000000000</div>
+      <script defer type="module" src="index.js"></script>
    </body>
 </html>

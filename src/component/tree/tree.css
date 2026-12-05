@@ -1,0 +1,195 @@
+/*
+///
+/// Updated: 20261205-2336
+/// Agent/Model: Copilot SDK / configured model
+/// Style a compact, themeable, keyboard-focusable explorer tree.
+///
+*/
+
+@import url(../../base/base.css);
+
+.css-tree {
+   --css-tree-indent: var(--px-m);
+   --css-tree-row-height: 1.75rem;
+   --css-tree-icon-size: 1rem;
+   --css-tree-hover: color-mix(in srgb, var(--color-500) 14%, transparent);
+   --css-tree-focus: var(--color-theme--2, var(--color-700));
+   --css-tree-text: var(--color-text, currentColor);
+   --css-tree-empty-text: var(--color-600, var(--css-tree-text));
+   --css-tree-tooltip-background: var(--color-900);
+   --css-tree-tooltip-text: var(--color-050);
+   --css-tree-info-opacity: 0.5;
+
+   color: var(--css-tree-text);
+   font-family: var(--font-theme, var(--font-sans, sans-serif));
+   font-size: var(--fs-s);
+   line-height: var(--lh-s);
+   min-width: min(100%, 20ch);
+   padding: 0;
+}
+
+.css-tree__item {
+   list-style: none;
+   outline: none;
+}
+
+.css-tree__row {
+   display: flex;
+   align-items: center;
+   min-height: var(--css-tree-row-height);
+   position: relative;
+   white-space: nowrap;
+}
+
+.css-tree__row:hover {
+   background-color: var(--css-tree-hover);
+}
+
+.css-tree__item:focus-visible > .css-tree__row {
+   outline: var(--ow-s) solid var(--css-tree-focus);
+   outline-offset: calc(-1 * var(--oo-s));
+}
+
+.css-tree__row--leaf {
+   padding-inline-start: var(--css-tree-icon-size);
+}
+
+.css-tree__row--root {
+   font-weight: var(--fw-l);
+}
+
+.css-tree__toggle {
+   align-items: center;
+   background: transparent;
+   border: 0;
+   color: inherit;
+   display: inline-flex;
+   flex: 0 0 var(--css-tree-icon-size);
+   height: var(--css-tree-icon-size);
+   justify-content: center;
+   margin: 0;
+   padding: 0;
+}
+
+.css-tree__row--empty {
+   color: var(--css-tree-empty-text);
+   cursor: default;
+   font-style: italic;
+}
+
+.css-tree__info {
+   align-items: center;
+   background: transparent;
+   border: 0;
+   color: inherit;
+   display: inline-flex;
+   flex: 0 0 var(--css-tree-icon-size);
+   height: var(--css-tree-icon-size);
+   justify-content: center;
+   margin: 0 0 0 auto;
+   opacity: 0;
+   padding: 0;
+   transition: opacity 100ms ease;
+}
+
+.css-tree__row:hover > .css-tree__info,
+.css-tree__info:focus-visible,
+.css-tree__info[aria-expanded="true"] {
+   opacity: 1;
+}
+
+.css-tree__info-icon {
+   block-size: var(--css-tree-icon-size);
+   fill: none;
+   inline-size: var(--css-tree-icon-size);
+   opacity: var(--css-tree-info-opacity);
+   stroke: currentColor;
+   stroke-linecap: round;
+   transition: opacity 100ms ease;
+   stroke-width: 1.25;
+}
+
+.css-tree__info:hover > .css-tree__info-icon,
+.css-tree__info:focus-visible > .css-tree__info-icon,
+.css-tree__info[aria-expanded="true"] > .css-tree__info-icon {
+   opacity: 1;
+}
+
+.css-tree__tooltip {
+   background-color: var(--css-tree-tooltip-background);
+   border-radius: var(--br-s);
+   color: var(--css-tree-tooltip-text);
+   inset-block-start: calc(100% + var(--px-s));
+   inset-inline-end: 0;
+   line-height: var(--lh-m);
+   max-width: min(32ch, 90vw);
+   padding: var(--py-s) var(--px-s);
+   position: absolute;
+   white-space: normal;
+   z-index: 5;
+}
+
+.css-tree__tooltip[hidden] {
+   display: none;
+}
+
+.css-tree__icon {
+   block-size: var(--css-tree-icon-size);
+   fill: currentColor;
+   inline-size: var(--css-tree-icon-size);
+   transition: transform 120ms ease;
+}
+
+.css-tree__toggle[data-css-tree-expanded="true"] .css-tree__icon {
+   transform: rotate(90deg);
+}
+
+.css-tree__group {
+   margin: 0 0 0 var(--css-tree-indent);
+   padding: 0;
+}
+
+.css-tree__group[hidden] {
+   display: none;
+}
+
+.css-tree__label,
+.css-tree__link {
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+
+.css-tree__row--described > .css-tree__label,
+.css-tree__row--described > .css-tree__link {
+   flex: 1 1 auto;
+   min-width: 0;
+}
+
+.css-tree__link {
+   background: transparent;
+   border: 0;
+   color: inherit;
+   cursor: pointer;
+   font: inherit;
+   margin: 0;
+   padding: 0;
+   text-align: start;
+   text-decoration: none;
+   width: 100%;
+}
+
+a.css-tree__link {
+   display: block;
+}
+
+.css-tree__link:hover {
+   text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .css-tree__icon,
+   .css-tree__info,
+   .css-tree__info-icon {
+      transition: none;
+   }
+}

@@ -7,6 +7,7 @@ Defines custom properties to be used as base references.
 :root {
    font-family: system-ui, sans-serif;
    font-size: 16px;
+   line-height: 1.5;
 
    /* font family */
 
@@ -91,6 +92,7 @@ Defines custom properties to be used as base references.
 
    /* color pallete (tailwind:slate) */
 
+   --color-scale-sign: 1;
    --pallete-050: oklch(98.4% 0.003 247.858);
    --pallete-100: oklch(96.8% 0.007 247.896);
    --pallete-200: oklch(92.9% 0.013 255.508);
@@ -131,6 +133,7 @@ Defines custom properties to be used as base references.
  */
 
 :root:has(#theme[data-theme="dark"]) {
+   --color-scale-sign: -1;
    --color-050: var(--pallete-950);
    --color-100: var(--pallete-900);
    --color-200: var(--pallete-800);
