@@ -1,165 +1,125 @@
+<!--
+///
+/// Updated: 20261206-2220
+/// Agent/Model: Copilot SDK / configured model
+/// Document the Base layer from its current reset, theme, and selector artifacts.
+///
+-->
+
 # Base layer
 
-**NOTE**: This document is probably NOT up to date with the code.
+The Base layer owns browser normalization, theme values, primitive tokens, and
+low-level classes. It is the foundation imported by Utility, Layout, and
+Component styles.
 
-This document decribes the structure, organization, and naming conventions for the base CSS layer used in the project.
+Return to the [documentation index](../../docs/README.md) or compare the
+[Base demo](../../demo/base/index.html).
 
-## reset.css
+## Files
 
-Used to reset the default styles provided by the browser.
+- [base.css](./base.css) — public Base entry point. It imports `reset.css` and
+  `theme.css`, then defines selectors.
+- [reset.css](./reset.css) — box sizing, inherited form fonts, list reset,
+  responsive media defaults, color-scheme declaration, and `code` styling.
+- [theme.css](./theme.css) — root typography, sizing, spacing, palette, and
+  light/dark color mapping.
 
-- Ensure adequate box sizing
-- Reset margins and paddings to zero
-- Ensure same font inheritance for all input elements
-- Remove style from list items
-- Ensure images display as block by default
-- Set light and dark as color schemes
-- Define a propper style for `code` elements
+Import the entry point:
 
-## base.css
+```html
+<link rel="stylesheet" href="/src/base/base.css" />
+```
 
-The base file defines a set of basic classes that set the root styles of the library.
-Actual values are indexed into `theme.css` custom properties.
+## Theme activation
 
-| Class                 | Objective                                                     | Theme Custom    |
-| --------------------- | ------------------------------------------------------------- | --------------- |
-| `bg-[050-900]`        | Background color sequence                                     | `--color-XXX`   |
-| `bg-transparent`      | Transparent background                                        |                 |
-| `text-[050-900]`      | Text color sequence                                           | `--color-XXX`   |
-| `text-transparent`    | Transparent text                                              |                 |
-| `font-[type]`         | Font types: `sans`(serif), `serif`, `mono`(space) and `theme` | `--font-[type]` |
-| `fs-[size]`           | Font size, one of `xs;s;m;l;xl`                               | `--fs-[size]`   |
-| `fw-[size]`           | Font weight, one of `xs;s;m;l;xl`                             | `--fw-[size]`   |
-| `lh-[size]`           | Line height, one of `xs;s;m;l;xl`                             | `--lh-[size]`   |
-| `text-underline`      | Underline text                                                |                 |
-| `text-strike`         | Strike through text                                           |                 |
-| `m-[size]`            | Margin, one of `s;m;l`                                        | `--mx-[size]`   |
-| `mx-[size]`           | Margin inline width, one of `s;m;l`                           | `--mx-[size]`   |
-| `my-[size]`           | Margin block width, one of `s;m;l`                            | `--my-[size]`   |
-| `bw-[size]`           | Border width, one of `s;m;l`                                  | `--bw-[size]`   |
-| `bc-[050-900]`        | Border color sequence                                         | `--color-XXX`   |
-| `bc-transparent`      | Transparent border                                            |                 |
-| `ow-[size]`           | Outline width, one of `s;m;l`                                 | `--ow-[size]`   |
-| `oo-[size]`           | Outline offset, one of `s;m;l`                                | `--oo-[size]`   |
-| `oc-[050-900]`        | Outline color sequence                                        | `--color-XXX`   |
-| `oc-transparent`      | Transparent outline color                                     |                 |
-| `p-[size]`            | Padding, one of `s;m;l`                                       | `--px-[size]`   |
-| `px-[size]`           | Padding inline width, one of `s;m;l`                          | `--px-[size]`   |
-| `py-[size]`           | Padding block width, one of `s;m;l`                           | `--py-[size]`   |
-| `inline`              | Display as a inline element                                   |                 |
-| `inline-block`        | Display as a inline block element                             |                 |
-| `block`               | Display as a block element                                    |                 |
-| `hidden`              | Set Display to none                                           |                 |
-| `invisible`           | Set Visibility to invisible (the the space reserved)          |                 |
-| `static`              | Element position static on the page (default)                 |                 |
-| `absolute`            | Element position absolute (to first relative parent)          |                 |
-| `relative`            | Element position relative (may offset from normal flow)       |                 |
-| `fixed`               | Element position fixed (in the page)                          |                 |
-| `sticky`              | Element position sticky (to a inline or block boundary)       |                 |
-| `z-index-[index]`     | Push element up in the redering layer, [`1` to `5`]           |                 |
-| `isolate`             | Force creation of a new stacking context                      |                 |
-| `aspect-[type]`       | Aspect ratio for img, one of `square;video;golden`            |                 |
-| `overflow-[type]`     | Overflow, one of `auto;hidden;scroll;clip`                    |                 |
-| `overflow-[a]-[type]` | Overflow distinct for axis, one of `x;y` (and then type)      |                 |
-| `gap-[size]`          | Gap for Flex and Grid, one of `s;m;l`                         | `--gap-[size]`  |
+Theme colors are remapped by `:root:has(#theme[data-theme="light"])` and
+`:root:has(#theme[data-theme="dark"])`. Current demos therefore place this
+marker on `body`:
 
-## theme.css
+```html
+<body id="theme" data-theme="light">
+```
 
-Defines a set of custom properties under the `:root` selector to define common values for many of the base CSS rules.
-Also defines default color values for the **light** and **dark** modes, based on match of one of the selectors `#theme[data-theme="light"]` and `#theme[data-theme="dark"]` respectivelly.
+This selector relies on modern `:has()` browser support. `--pallete-*` keeps
+the fixed source scale, while `--color-*` is the active light or dark mapping.
 
-### Typography
+## Custom properties
 
-| Type        | Property   | Values                      | Notes                        |
-| ----------- | ---------- | --------------------------- | ---------------------------- |
-| font family | font-sans  | font-family names           |                              |
-| "           | font-serif | "                           |                              |
-| "           | font-mono  | "                           |                              |
-| "           | font-base  | "                           | The application default font |
-| "           | font-brand | "                           | The brand or theme font      |
-| font size   | fs-{size}  | font-size: size:[xs...xl]   | Use medium as default        |
-| "           | fw-{size}  | font-weight: size:[xs...xl] | Use medium as default        |
-| line height | lh-{size}  | line-height: size:[xs...xl] |                              |
+| Group | Properties |
+| --- | --- |
+| Fonts | `--font-sans`, `--font-serif`, `--font-mono`, `--font-base`, `--font-theme` |
+| Type | `--fs-xs` through `--fs-xl`, `--fw-xs` through `--fw-xl`, `--lh-xs` through `--lh-xl` |
+| Spacing | `--mx-s/m/l`, `--my-s/m/l`, `--px-s/m/l`, `--py-s/m/l` |
+| Borders | `--bw-s/m/l`, `--br-s/m/l` |
+| Outlines | `--ow-s/m/l`, `--oo-s/m/l` |
+| Gaps | `--gap-s/m/l` |
+| Colors | `--pallete-050` through `--pallete-950`, `--color-050` through `--color-950`, `--color-scale-sign` |
 
-### Box Model
+## Selectors
 
-| Type              | Property   | Values                       | Notes |
-| ----------------- | ---------- | ---------------------------- | ----- |
-| margin            | mx-{size}  | margin-inline: size:[s...l]  |       |
-| "                 | my-{size}  | margin-block: size:[s...l]   |       |
-| border width      | bw-{size}  | border-width: size:[s...l]   |       |
-| outline width     | ow-{size}  | outline-width: size:[s...l]  |       |
-| outline offset    | oo-{size}  | outline-offset: size:[s...l] |       |
-| padding           | px-{size}  | padding-inline: size:[s...l] |       |
-| "                 | py-{size}  | padding-block: size:[s...l]  |       |
-| gap (flex & grid) | gap-{size} | gap: size:[s...l]            |       |
+### Color and typography
 
-### Color
+| Family | Current selectors |
+| --- | --- |
+| Background | `.bg-050` through `.bg-950`, `.bg-transparent` |
+| Text color | `.text-050` through `.text-950`, `.text-transparent` |
+| Font family | `.font-sans`, `.font-serif`, `.font-mono`, `.font-base`, `.font-theme` |
+| Font size | `.fs-xs`, `.fs-s`, `.fs-m`, `.fs-l`, `.fs-xl` |
+| Font weight | `.fw-xs`, `.fw-s`, `.fw-m`, `.fw-l`, `.fw-xl` |
+| Line height | `.lh-xs`, `.lh-s`, `.lh-m`, `.lh-l`, `.lh-xl` |
 
-| Property        | Values            | Notes |
-| --------------- | ----------------- | ----- |
-| pallete-{index} | index:[050...950] |       |
+The implemented color steps are `050`, `100`, `200`, `300`, `400`, `500`, `600`,
+`700`, `800`, `900`, and `950`.
 
-## base.css
+### Spacing, border, and outline
 
-Contains the **base classes** for color, sizing, typography, layout, etc.
-Imports the `reset.css` and `theme.css` files, and is imported by the application as the foundational CSS layer.
+Size suffixes are `s`, `m`, and `l`.
 
-# Background and Foreground colors
+| Family | Selectors |
+| --- | --- |
+| Margin | `.m-*`, `.mx-*`, `.my-*` |
+| Padding | `.p-*`, `.px-*`, `.py-*` |
+| Border width | `.bw-*` |
+| Border color | `.bc-050` through `.bc-950`, `.bc-transparent` |
+| Outline width/offset | `.ow-*`, `.oo-*` |
+| Outline color | `.oc-050` through `.oc-950`, `.oc-transparent` |
+| Gap | `.gap-*` |
 
-| Type             | Class name       | CSS                                  | Notes |
-| ---------------- | ---------------- | ------------------------------------ | ----- |
-| Background color | bg-{color}       | background-color: color:[050 to 950] |       |
-| "                | bg-transparent   | background-color: transparent        |       |
-| Text color       | text-{color}     | color: size:[050 to 950]             |       |
-| "                | text-transparent | color: transparent                   |       |
+The source also contains `.br-s`, `.br-m`, and `.br-l`. Their current
+implementation is listed under known limitations below.
 
-# Font
+### Display, position, and visual structure
 
-| Type        | Class name | Notes                        |
-| ----------- | ---------- | ---------------------------- |
-| Font family | font-sans  | Sans serif                   |
-| "           | font-serif | Serif                        |
-| "           | font-mono  | Monospace                    |
-| "           | font-base  | The application default font |
-| "           | font-brand | The brand or theme font      |
+| Family | Selectors |
+| --- | --- |
+| Display | `.inline`, `.inline-block`, `.block`, `.hidden` |
+| Visibility | `.invisible` |
+| Position | `.static`, `.relative`, `.absolute`, `.fixed`, `.sticky` |
+| Stacking | `.z-index-1` through `.z-index-5`, `.isolate` |
+| Aspect ratio | `.aspect-square`, `.aspect-video`, `.aspect-golden` |
+| Overflow | `.overflow-auto`, `.overflow-hidden`, `.overflow-scroll`, `.overflow-clip` and `x`/`y` variants |
 
-### Layout
+### Low-level Flex and Grid
 
-### FLEX
+- `.flex` enables `display: flex`.
+- `.flex.column`, `.flex.justify-*`, `.flex.items-*`, and
+  `.flex.content-*` provide currently implemented modifiers.
+- `.flex-wrap`, `.flex-nowrap`, and `.flex--1` are standalone selectors.
+- `.grid` enables `display: grid`; `.grid.auto-cols` creates intrinsic
+  auto-fitting columns using `--min-panel-width`.
 
-| Type                       | Class Name      | CSS                            | Nested CSS              |
-| -------------------------- | --------------- | ------------------------------ | ----------------------- |
-| flex                       | flex            | display: flex                  |                         |
-| direction                  | column          | flex-direction: column         | .flex &.column          |
-| wrap (dft)                 | wrap            | flex-wrap: wrap                | .flex &.wrap            |
-| "                          | nowrap (dft)    | flex-wrap: nowrap              | .flex &.nowrap          |
-| justify (<-->)             | justify-start   | justify-content: flex-start    | .flex &.justify-start   |
-| "                          | justify-end     | justify-content: flex-end      | .flex &.justify-end     |
-| "                          | justify-center  | justify-content: center        | .flex &.justify-center  |
-| "                          | justify-between | justify-content: space-between | .flex &.justify-between |
-| "                          | justify-around  | justify-content: space-around  | .flex &.justify-around  |
-| "                          | justify-evenly  | justify-content: space-evenly  | .flex &.justify-evenly  |
-| align items (y, 1 line)    | items-start     | align-items: flex-start        | .flex &.items-start     |
-| "                          | items-end       | align-items: flex-end          | .flex &.items-end       |
-| "                          | items-center    | align-items: center            | .flex &.items-center    |
-| "                          | items-baseline  | align-items: baseline          | .flex &.items-baseline  |
-| "                          | items-stretch   | align-items: stretch           | .flex &.items-stretch   |
-| align content (y, n lines) | content-start   | align-content: flex-start      | .flex &.content-start   |
-| "                          | content-end     | align-content: flex-end        | .flex &.content-end     |
-| "                          | content-center  | align-content: center          | .flex &.content-center  |
-| "                          | content-between | align-content: space-between   | .flex &.content-between |
-| "                          | content-around  | align-content: space-around    | .flex &.content-around  |
-| "                          | content-stretch | align-content: stretch         | .flex &.content-stretch |
+Higher-level reusable arrangements belong to the
+[Layout layer](../layout/layout-readme.md), not to Base.
 
-### GRID
+## Known limitations
 
-| Type             | Class Name | CSS                       | Nested CSS        |
-| ---------------- | ---------- | ------------------------- | ----------------- |
-| grid             | grid       | display: grid             |                   |
-| "                | x          | x: v                      |                   |
-| (copy from flex) | x          | x: v                      |                   |
-| "                | x          | x: v                      |                   |
-| "                | x          | x: v                      |                   |
-| "                | x          | x: v                      |                   |
-| auto columns     | auto-cols  | grid-template-columns:... | .grid &.auto-cols |
+These are current implementation facts, not intended guarantees:
+
+- `.lh-s`, `.lh-m`, `.lh-l`, and `.lh-xl` all use `--lh-xs`.
+- `.br-*` applies `border-style: solid` and `border-width` from a
+  radius-named property; it does not apply `border-radius`.
+- `.oc-100` through `.oc-950` all use `--color-050`.
+- The Base demo is a partial color experiment and currently has no complete
+  token coverage.
+
+Changes to these behaviors belong in a separate implementation Feature.

@@ -1,46 +1,91 @@
+<!--
+///
+/// Updated: 20261206-2220
+/// Agent/Model: Copilot SDK / configured model
+/// Introduce cssbun and route readers to maintained layer, demo, and project documentation.
+///
+-->
+
 # cssbun
 
-CSS bun(dle) is a opinionated codebase for CSS usage inside web projects.
+cssbun is a premature, opinionated CSS and browser-component library. It is
+designed to keep reusable styling organized into explicit layers while its
+tokens, layouts, components, naming, and distribution model continue to evolve.
 
-AI agents usually have dificulty in keeping CSS organized and consistent across large web projects. This project aims to provide a structured and opinionated approach to managing CSS, making it easier for AI agents and developers alike to maintain clean and consistent styles.
+The repository currently contains source examples and a local Bun demo server.
+It is not yet presented as a stable published package.
 
-The project offers a library with a default codebase and a set of rules, patterns, naming conventions and best practices for this CSS library.
+## Start here
 
-The project uses [Bun](https://bun.com) to run javascript code and bundle distribution.
+- [Documentation index](docs/README.md)
+- [Demo guide](demo/README.md)
+- [Architecture decisions](docs/adr/adr-001-js-vanilla-adoption.md)
+- [Contributor guidance](AGENTS.md)
 
-## Project structure and archtecture
+## Library layers
 
-Read [AGENTS.md](AGENTS.md).
+| Layer | Responsibility | Guide |
+| --- | --- | --- |
+| Base | Reset, theme properties, primitive tokens, and low-level selectors | [Base layer](src/base/base-readme.md) |
+| Utility | Small reusable composition helpers | [Utility layer](src/utility/utility-readme.md) |
+| Layout | Reusable flow and arrangement patterns | [Layout layer](src/layout/layout-readme.md) |
+| Component | Styled browser resources that may include TypeScript and behavior | [Component layer](src/component/component-readme.md) |
 
-## Tools
+The layers are intended to compose from bottom to top:
 
-- Execute the:
+```text
+Base -> Utility -> Layout
+                 -> Component
+```
 
-   In development mode:
+The [documentation index](docs/README.md) defines document authority and
+maintenance conventions. Current source is authoritative over prose; known
+implementation discrepancies are documented rather than described as supported
+behavior.
 
-   ```sh
-   bun run demo
-   ```
+## Development
 
-- Validate the project typecheck and JSX configuration:
+Start the local demo server:
 
-   ```sh
-   bun run typecheck
-   bun run validate-jsx
-   ```
+```sh
+bun run demo
+```
 
-## Specification
+Open `http://localhost:8020/demo/index.html`. The server also builds and serves
+the tree component browser module.
 
-The backbone of the css in this library builts around the following **layers**:
+For watch mode:
 
-1. **Base**: This layer includes all the primitive definitions.
+```sh
+bun run dev
+```
 
-2. **Utility**: Provides utility classes for common styling patterns.
+Validate project resources:
 
-3. **Layout**: Provides layout-related classes and structures to organize content within the web project.
+```sh
+bun run typecheck
+bun run validate-jsx
+bun run scripts/validate-docs.ts
+```
 
-4. **Component**: This layer contains more complex components that may include javascript.
+`typecheck` currently reports known strictness errors in the color-contrast
+experiment under `demo/`. See the [demo guide](demo/README.md) for its current
+status.
 
-## Layer details
+## Project structure
 
-TODO - Provide detailed strategy for each layer.
+```text
+docs/       General documentation, architecture decisions, and Specifications
+demo/       Browser examples and experiments
+scripts/    Development and validation tools
+src/        Base, Utility, Layout, and Component source
+dist/       Reserved distribution location; no committed distribution exists yet
+```
+
+## Component architecture
+
+Browser components prefer suitable documented capabilities from
+`@nflyr/js-vanilla`, including its automatic JSX runtime. JSX evaluates to real
+DOM nodes and requires a browser `document`; plain server-side Bun evaluation
+is not a component runtime. See [ADR 001](docs/adr/adr-001-js-vanilla-adoption.md)
+and the [Component layer guide](src/component/component-readme.md).
