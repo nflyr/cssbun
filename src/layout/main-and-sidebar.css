@@ -1,6 +1,6 @@
 /* main and sidebar */
 
-@import url(layout-base.css);
+@import url(layout.css);
 
 .main-and-sidebar {
    --gap: 1rem;

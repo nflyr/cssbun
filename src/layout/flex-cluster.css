@@ -3,7 +3,7 @@ Layer: layout
 Offer: Flexible cluster of elements using flex
 */
 
-@import url(layout-base.css);
+@import url(layout.css);
 
 .flex-cluster {
    display: flex;

@@ -1,4 +1,4 @@
 {
-   "layout-base": ["layout-base", "flex-cluster", "grid-cluster", "grid-reel"],
+   "simple": ["layout", "flex-cluster", "grid-cluster", "grid-reel"],
    "composed": ["main-and-sidebar"]
 }

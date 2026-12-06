@@ -1,5 +1,7 @@
 # Base layer
 
+**NOTE**: This document is probably NOT up to date with the code.
+
 This document decribes the structure, organization, and naming conventions for the base CSS layer used in the project.
 
 ## reset.css

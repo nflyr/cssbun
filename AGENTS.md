@@ -31,26 +31,22 @@
 
 - If agents create tests for code that lives in `{asset-folder}/`, the tests must always be located in `{asset-folder}/tests/`.
 
-## Folder structure
+## Project
 
-- General documentation lives in `docs/`.
-- Specification docs live in `docs/spec/`.
-- Project specific architectural decisions live in `docs/adr/`.
-- Scripts and tools live in `scripts/`.
-- Product:
-   - `src/` : Code and documentation.
-   - `demo/` : Demonstration pages that doubledown as user test cases.
-   - `dist/` : Distribution library.
+For general project goals, read the main `README.md`.
 
-## Component architecture
+### General folder structure
 
-- Read [ADR 001: Adopt @nflyr/js-vanilla as a preferred component resource](docs/adr/adr-001-js-vanilla-adoption.md) before implementing or modifying browser components.
+- General documentation: `docs/`.
+- Specifications: `docs/spec/`.
+- Project specific architectural decisions: `docs/adr/`.
+- Scripts and tools: `scripts/`.
+- Product demonstration: `demo/`.
+- Source code: `src/`.
+- Build and Distribution: `dist/`.
+
+### Component architecture
+
+- Read [ADR 001](docs/adr/adr-001-js-vanilla-adoption.md) before implementing or modifying browser components.
+
 - Prefer documented `@nflyr/js-vanilla` capabilities when suitable, while applying the ADR's explicit exception criteria.
-
-## Project goals
-
-Read `README.md`
-
-## About tools
-
-(no specific scripts or tools)

@@ -4,9 +4,10 @@
    "type": "module",
    "private": true,
    "scripts": {
+      "validate-jsx": "bun run scripts/validate-jsx.ts",
       "typecheck": "bun check",
       "dev": "bun run --watch index.ts",
-      "start": "bun run index.ts",
+      "demo": "bun run index.ts",
       "planner": "bun run scripts/planner.ts"
    },
    "devDependencies": {
