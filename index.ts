@@ -1,6 +1,6 @@
 ///
-/// Updated: 20261205-2110
-/// Agent/Model: Copilot SDK / configured model
+/// Updated: 20261206-1742
+/// Agent/Model: Copilot SDK / MAI Code 2
 /// Serve the cssbun demos and browser bundle for the TypeScript tree component.
 ///
 
@@ -8,6 +8,11 @@ const treeBuild = await Bun.build({
    entrypoints: ["./src/component/tree/index.ts"],
    target: "browser",
    format: "esm",
+   jsx: {
+      runtime: "automatic",
+      importSource: "@nflyr/js-vanilla",
+      development: Bun.env.NODE_ENV === "development",
+   },
 });
 
 if (!treeBuild.success || !treeBuild.outputs[0]) {

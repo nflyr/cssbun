@@ -8,6 +8,34 @@ The project offers a library with a default codebase and a set of rules, pattern
 
 The project uses [Bun](https://bun.com) to run javascript code.
 
+## JSX components with Bun
+
+Browser components may use TypeScript JSX through `@nflyr/js-vanilla`.
+The project-level `tsconfig.json` configures Bun and TypeScript for the package's
+automatic JSX runtime, so TSX/JSX source does not need React or a local runtime:
+
+```json
+{
+   "compilerOptions": {
+      "jsx": "react-jsx",
+      "jsxImportSource": "@nflyr/js-vanilla"
+   }
+}
+```
+
+The package runtime creates real browser DOM nodes. Code that evaluates JSX
+therefore requires a browser `document` and must be built or tested for a
+browser target; evaluating JSX components in a plain server-side Bun process is
+not supported.
+
+The demo server's `Bun.build` entrypoint uses the same automatic runtime and
+emits ESM browser resources. Validate both the production and development
+runtime subpaths with:
+
+```sh
+bun run scripts/validate-jsx.ts
+```
+
 ## Structure and Tools
 
 Fundamental project folders:

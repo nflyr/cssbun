@@ -6,7 +6,7 @@
       "module": "Preserve",
       "moduleDetection": "force",
       "jsx": "react-jsx",
-      "jsxImportSource": "./src/runtime",
+      "jsxImportSource": "@nflyr/js-vanilla",
       "allowJs": true,
       "types": ["bun"],
 

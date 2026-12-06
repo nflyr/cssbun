@@ -1,14 +1,16 @@
 {
    "name": "cssbun",
-   "module": "index.ts",
+   "version": "0.0.2-ALPHA",
    "type": "module",
    "private": true,
    "scripts": {
       "typecheck": "bun check",
       "dev": "bun run --watch index.ts",
-      "start": "bun run index.ts"
+      "start": "bun run index.ts",
+      "planner": "bun run scripts/planner.ts"
    },
    "devDependencies": {
+      "@f12io/coco": "^3.0.0",
       "@types/bun": "latest",
       "playwright": "^1.65.2"
    },
@@ -16,6 +18,6 @@
       "typescript": "^7.0.2"
    },
    "dependencies": {
-      "@f12io/coco": "^3.0.0"
+      "@nflyr/js-vanilla": "^2.0.0"
    }
 }

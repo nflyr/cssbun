@@ -19,7 +19,7 @@ Each Specification has a unique index, as described in the `## Specification nam
 ### Specification template
 
 ```markdown
-# Specification #{place:spec-index}
+# Specification {place:spec-index}
 
 **Project**: {place: project or root folder}\
 **Date** : {place: date and time}\
@@ -37,7 +37,7 @@ Each Specification has a unique index, as described in the `## Specification nam
 - **`{feature-index}`**: {feature-title}
 - ...
 
-   **END** _(End-of-document personal mark)_
+**END** _(End-of-document personal mark)_
 ```
 
 ## Feature
@@ -70,6 +70,8 @@ Execution rules:
 
 ```markdown
 # {place: {spec-index}-{feature-sequence}} - {place: feature-title}
+
+Feature from [Specification {place: spec-index}](./{place: spec-file-name}).
 
 {place: description of feature specification}
 
