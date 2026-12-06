@@ -36,6 +36,10 @@ runtime subpaths with:
 bun run scripts/validate-jsx.ts
 ```
 
+The preferred component use of `@nflyr/js-vanilla`, including exceptions and
+distribution constraints, is defined in
+[ADR 001](./docs/adr/adr-001-js-vanilla-adoption.md).
+
 ## Structure and Tools
 
 Fundamental project folders:

@@ -2,11 +2,6 @@
    "unplanned": [],
    "scheduled": [
       {
-         "feature": "002-002",
-         "title": "Define the js-vanilla adoption policy in an ADR",
-         "timestamp": "2026-12-06T17:35:16Z"
-      },
-      {
          "feature": "002-003",
          "title": "Migrate the tree component to js-vanilla JSX",
          "timestamp": "2026-12-06T17:35:16Z"
@@ -24,6 +19,12 @@
          "feature": "002-001",
          "title": "Configure Bun and TypeScript for js-vanilla JSX",
          "timestamp": "2026-12-06T17:51:06Z",
+         "status": "implemented"
+      },
+      {
+         "feature": "002-002",
+         "title": "Define the js-vanilla adoption policy in an ADR",
+         "timestamp": "2026-12-06T17:59:55Z",
          "status": "implemented"
       }
    ]

@@ -42,6 +42,11 @@
    - `demo/` : Demonstration pages that doubledown as user test cases.
    - `dist/` : Distribution library.
 
+## Component architecture
+
+- Read [ADR 001: Adopt @nflyr/js-vanilla as a preferred component resource](docs/adr/adr-001-js-vanilla-adoption.md) before implementing or modifying browser components.
+- Prefer documented `@nflyr/js-vanilla` capabilities when suitable, while applying the ADR's explicit exception criteria.
+
 ## Project goals
 
 Read `README.md`
