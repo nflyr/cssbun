@@ -1,3 +1,11 @@
+<!--
+///
+/// Updated: 20261206-1959
+/// Agent/Model: Copilot SDK / configured model
+/// Document the public tree API and its automatic JSX implementation boundary.
+///
+-->
+
 # Tree component
 
 The `tree` component renders a VS Code explorer-style navigator from a typed, ordered data object.
@@ -10,6 +18,11 @@ import type { TreeNode } from "./src/component/tree/index.ts";
 ```
 
 When using the repository demo server, the browser bundle is available at `/src/component/tree/tree.js` and the stylesheet at `/src/component/tree/tree.css`.
+
+The browser bundle is implemented in `tree.tsx` with the automatic
+`@nflyr/js-vanilla` JSX runtime. JSX evaluation creates real DOM nodes and
+requires a browser `document`; direct server-side evaluation in plain Bun is
+not supported.
 
 ## Input
 

@@ -1,12 +1,6 @@
 {
    "unplanned": [],
-   "scheduled": [
-      {
-         "feature": "002-003",
-         "title": "Migrate the tree component to js-vanilla JSX",
-         "timestamp": "2026-12-06T17:35:16Z"
-      }
-   ],
+   "scheduled": [],
    "implementing": [],
    "completed": [
       {
@@ -25,6 +19,12 @@
          "feature": "002-002",
          "title": "Define the js-vanilla adoption policy in an ADR",
          "timestamp": "2026-12-06T17:59:55Z",
+         "status": "implemented"
+      },
+      {
+         "feature": "002-003",
+         "title": "Migrate the tree component to js-vanilla JSX",
+         "timestamp": "2026-12-06T20:06:04Z",
          "status": "implemented"
       }
    ]

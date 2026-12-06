@@ -1,7 +1,7 @@
 ///
-/// Updated: 20261205-2323
+/// Updated: 20261206-1959
 /// Agent/Model: Copilot SDK / configured model
-/// Exercise rendering, links, disclosure, keyboard navigation, and input immutability.
+/// Exercise JSX rendering, links, disclosure, keyboard navigation, and input immutability.
 ///
 
 import { buildTree } from "/src/component/tree/tree.js";
@@ -82,6 +82,17 @@ test("renders names as text and preserves spaces", () => {
    assert(itemNamed(root, "Workspace root"), "Root with spaces should exist");
    assert(root.textContent.includes("Local <item>"), "Literal link name should be visible");
    equal(root.querySelector("item"), null, "Markup in names must not create elements");
+});
+
+test("renders real namespaced DOM nodes with JSX", () => {
+   assert(root instanceof HTMLUListElement, "Tree root should be a real HTML list");
+   assert(itemNamed(root, "Nested folder") instanceof HTMLLIElement, "Items should be real list nodes");
+   const icon = itemNamed(root, "Nested folder").querySelector("svg");
+   assert(icon instanceof SVGSVGElement, "Disclosure icon should be a real SVG node");
+   equal(icon.namespaceURI, "http://www.w3.org/2000/svg", "SVG namespace");
+   equal(icon.getAttribute("viewBox"), "0 0 16 16", "SVG view box");
+   assert(icon.firstElementChild instanceof SVGElement, "SVG child should be a real SVG element");
+   equal(itemNamed(root, "Nested folder").querySelector("[data-css-tree-toggle]").tabIndex, -1, "Toggle tab stop");
 });
 
 test("keeps the root expanded and starts branch nodes collapsed", () => {
