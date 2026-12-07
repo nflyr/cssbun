@@ -1,25 +1,37 @@
 ///
-/// Updated: 20261206-1742
-/// Agent/Model: Copilot SDK / MAI Code 2
-/// Serve the cssbun demos and browser bundle for the TypeScript tree component.
+/// Updated: 20261207-0045
+/// Agent/Model: Copilot SDK / configured model
+/// Serve cssbun demos and compile their TypeScript/TSX browser modules on request.
 ///
 
-const treeBuild = await Bun.build({
-   entrypoints: ["./src/component/tree/index.ts"],
-   target: "browser",
-   format: "esm",
-   jsx: {
-      runtime: "automatic",
-      importSource: "@nflyr/js-vanilla",
-      development: Bun.env.NODE_ENV === "development",
-   },
-});
+const buildBrowserModule = async (entrypoint: string, name: string) => {
+   const build = await Bun.build({
+      entrypoints: [entrypoint],
+      target: "browser",
+      format: "esm",
+      jsx: {
+         runtime: "automatic",
+         importSource: "@nflyr/js-vanilla",
+         development: Bun.env.NODE_ENV === "development",
+      },
+   });
 
-if (!treeBuild.success || !treeBuild.outputs[0]) {
-   throw new AggregateError(treeBuild.logs, "Unable to build the tree component");
-}
+   if (!build.success || !build.outputs[0]) {
+      throw new AggregateError(build.logs, `Unable to build ${name}`);
+   }
 
-const treeBrowserModule = await treeBuild.outputs[0].text();
+   return build.outputs[0].text();
+};
+
+const browserModuleResponse = (source: string) =>
+   new Response(source, {
+      headers: { "Content-Type": "text/javascript; charset=utf-8" },
+   });
+
+const treeBrowserModule = await buildBrowserModule(
+   "./src/component/tree/index.ts",
+   "the tree component",
+);
 
 const server = Bun.serve({
    port: 8020,
@@ -27,12 +39,14 @@ const server = Bun.serve({
       // For now, all goes to demos
       "/": Response.redirect("/demo/index.html"),
 
+      "/demo/index.tsx": async () =>
+         browserModuleResponse(
+            await buildBrowserModule("./demo/index.tsx", "the home demo"),
+         ),
+
       "/demo/*": { dir: "./demo" },
 
-      "/src/component/tree/tree.js": () =>
-         new Response(treeBrowserModule, {
-            headers: { "Content-Type": "text/javascript; charset=utf-8" },
-         }),
+      "/src/component/tree/tree.js": () => browserModuleResponse(treeBrowserModule),
 
       "/src/*": { dir: "./src" },
 

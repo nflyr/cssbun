@@ -13,16 +13,14 @@
       <link rel="stylesheet" href="index.css" />
       <title>cssbun demo</title>
    </head>
-   <body id="theme" data-theme="light" data-cssc="demo-home" class="x-Xoutlined">
-      <main class="app">
-         <h1 class="text-center"><strong>cssbun</strong>(dler) demo</h1>
+   <body id="theme" data-theme="light" data-cssc="home" class="x-Xoutlined">
+      <div class="inline-navbar sticky">Inline Header #1</div>
+      <main id="app">
          <section class="tree-and-editor">
             <!-- MENU -->
             <nav class="panel nice-scroll">
                <h2>Menu (nav)</h2>
-               <ul>
-                  <li><a href="component/tree/index.html">Tree component</a></li>
-               </ul>
+               <ul id="appMenuTree"></ul>
             </nav>
             <!-- EDITOR -->
             <div class="panel raised nice-scroll">
@@ -39,7 +37,7 @@
             </div>
          </section>
       </main>
-      <div class="maxw">0000000000000000000</div>
-      <script defer type="module" src="index.js"></script>
+      <div class="inline-navbar">Footer</div>
+      <script type="module" src="./index.tsx"></script>
    </body>
 </html>

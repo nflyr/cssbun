@@ -1,5 +1,7 @@
 @import url(/src/utility/utility.css);
 
+@import url(/src/component/tree/tree.css);
+
 /* development tools */
 
 @import url(dev-tools.css);
@@ -23,6 +25,7 @@
 
    /* backgrounds, borders and shadowns */
 
+   --color-horizon: var(--color-100);
    --color-surface: var(--color-100);
    --color-panel: var(--color-200);
    --color-panel--border: var(--color-300);
@@ -42,70 +45,85 @@
    --surface--pad: var(--px-s);
    --panel--pad: var(--px-m);
    --panel--gap: var(--px-m);
+
+   /* global settings */
+
+   --app--max-width: 120ch;
+   --inline-navbar--height: 3rem;
 }
 
-/* exposed configuration */
+/* configuration is isolated from samples */
 
-body {
-   background-color: var(--color-surface);
+body[data-cssc="home"] {
+   background-color: var(--color-horizon);
    color: var(--color-text);
+   /* padding-inline: var(--px-m); */
 }
 
-/* ensure styles of index are isolated from samples */
+#app {
+   height: calc(100dvh - (var(--inline-navbar--height) * 2)); /* 2 headers + 1 footer */
+   max-width: var(--app--max-width, 100vw);
+   background-color: var(--color-surface);
+   margin: auto;
+}
 
-body[data-cssc="demo-home"] {
-   padding-block: var(--py-m);
-   padding-inline: var(--px-m);
-   color: var(--color-800);
+h1 {
+   font-size: var(--fs-xl);
+}
 
-   & .app {
-      max-width: var(--max-page-width, 120ch);
-      margin: auto;
-   }
+h2 {
+   font-size: var(--fs-l);
+}
 
-   & h1 {
-      font-size: var(--fs-xl);
-   }
+a {
+   text-decoration: none;
+   color: oklch(52.077% 0.12729 245.561);
+}
 
-   & h2 {
-      font-size: var(--fs-l);
-   }
-
-   & a {
-      text-decoration: none;
-      color: oklch(52.077% 0.12729 245.561);
-   }
-
-   /* & .tree-and-editor > * {
+/* & .tree-and-editor > * {
       outline: 1px dotted plum;
    } */
 
-   /* menu tree and editor */
+/* inline navigation bars */
 
-   & .tree-and-editor {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: start;
-      gap: var(--surface--gap, 0.5rem);
-   }
+.inline-navbar {
+   height: var(--inline-navbar--height);
+   outline: 1px solid red;
+}
 
-   & .tree-and-editor > :first-child {
-      flex-basis: 20ch;
-      flex-grow: 1;
-      max-width: 32ch;
-   }
+/* Top Sticky */
+.sticky {
+   position: sticky;
+   top: 0px;
+}
 
-   & .tree-and-editor > :last-child {
-      flex-basis: 40ch;
-      flex-grow: 2;
-   }
+/* menu tree and editor */
 
-   & .panel {
-      padding-inline: var(--panel--pad);
-      overflow-x: scroll;
-   }
+.tree-and-editor {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: start;
+   gap: var(--surface--gap, 0.5rem);
+   height: 100%;
+}
 
-   & .raised {
+.tree-and-editor > :first-child {
+   flex-basis: 20ch;
+   flex-grow: 1;
+   max-width: 32ch;
+}
+
+.tree-and-editor > :last-child {
+   height: 100%;
+   flex-basis: 40ch;
+   flex-grow: 2;
+}
+
+.panel {
+   padding-inline: var(--panel--pad);
+   overflow-x: scroll;
+
+   &.raised {
       background-color: var(--color-panel);
       border: var(--bw-m) solid var(--color-panel--border);
       border-radius: var(--br-m);

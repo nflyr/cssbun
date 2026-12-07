@@ -51,8 +51,8 @@ Start the local demo server:
 bun run demo
 ```
 
-Open `http://localhost:8020/demo/index.html`. The server also builds and serves
-the tree component browser module.
+Open `http://localhost:8020/demo/index.html`. The server compiles and serves the
+TypeScript/TSX browser modules required by the demos.
 
 For watch mode:
 

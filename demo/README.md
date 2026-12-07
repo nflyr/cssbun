@@ -23,8 +23,8 @@ bun run demo
 ```
 
 Open `http://localhost:8020/demo/index.html`. The command starts
-[index.ts](../index.ts), serves `demo/` and `src/`, and builds the tree browser
-module on startup.
+[index.ts](../index.ts), serves `demo/` and `src/`, and compiles the TypeScript
+browser modules requested by the demos with Bun's automatic JSX runtime.
 
 Watch mode is available with:
 
@@ -36,7 +36,7 @@ bun run dev
 
 | Demo | Purpose and mapped source | Status |
 | --- | --- | --- |
-| [Home](./index.html) | Navigates to the tree and listed Layout experiments; uses [index.css](./index.css) and [index.js](./index.js) | Representative navigation shell, but its menu is incomplete |
+| [Home](./index.html) | Navigates to listed Base, Utility, and Layout experiments; uses [index.css](./index.css) and [index.tsx](./index.tsx) | Representative navigation shell, but its menu targets are incomplete |
 | [Base layer](./base/index.html) | Intended to show Base color and theme selectors from [base.css](../src/base/base.css); also imports Grid cluster | Partial WIP |
 | [Tree component](./component/tree/index.html) | Exercises the public tree API, styles, links, actions, disclosure, and tooltips | Representative component demo |
 | [Basic layout](./layout/1-basic.html) | Shows natural flow plus Utility's block gap; requests a currently nonexistent Layout file | Partial |
